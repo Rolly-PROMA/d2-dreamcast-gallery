@@ -1,0 +1,15 @@
+# Pliki wgrywane przez użytkowników (VMS/VMI) i wygenerowane zdjęcia/miniatury
+uploads/*
+gallery/*
+!uploads/.gitkeep
+!gallery/.gitkeep
+
+# Prawdziwa baza danych archiwum (zawiera e-maile / IP odwiedzających)
+# Repo wysyłane jest z gallery_data.json zawierającym wyłącznie dane przykładowe,
+# ale lokalnie plik ten będzie się nadpisywał danymi produkcyjnymi — nie commituj zmian.
+# Jeśli chcesz śledzić zmiany w przykładowych danych, usuń poniższą linię.
+# gallery_data.json
+
+.DS_Store
+Thumbs.db
+*.log

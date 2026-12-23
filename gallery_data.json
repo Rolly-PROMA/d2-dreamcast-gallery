@@ -1,0 +1,16 @@
+[
+    {
+        "id": "example1a2b3c",
+        "username": "Przykladowy_Uzytkownik",
+        "email": "",
+        "comment": "Przykładowy wpis — tak wygląda rekord w archiwum po dodaniu zdjęcia.",
+        "timestamp": 1700000000,
+        "vmi_data": null,
+        "image_info": {
+            "width": 320,
+            "height": 240
+        },
+        "date_added": "2024-01-01 12:00:00",
+        "likes": []
+    }
+]
