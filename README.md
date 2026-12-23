@@ -4,6 +4,8 @@ Amatorskie narzędzie webowe do wyodrębniania i archiwizowania zdjęć zapisany
 
 🔗 Oryginalne wydanie: [segasky.itch.io/d2-save-file-photo-gallery](https://segasky.itch.io/d2-save-file-photo-gallery)
 
+![Zrzut ekranu archiwum zdjęć](docs/screenshot.png)
+
 ## Co to robi
 
 D2 to kultowy survival-horror RPG, w którym gracz może robić zdjęcia aparatem w grze — zapisują się one jako obraz JPEG osadzony wewnątrz pliku zapisu **VMS**, a plik **VMI** (indeks VMU) niesie powiązane metadane. Ta aplikacja:
