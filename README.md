@@ -51,9 +51,9 @@ Następnie otwórz `http://localhost:8000/index.php`. Katalogi `uploads/` i `gal
 - Upload nie jest w żaden sposób moderowany ani skanowany pod kątem złośliwej zawartości poza sprawdzeniem rozszerzenia pliku.
 - Polubienia liczone są po adresie IP — nie są trwałe między zmianami adresu użytkownika.
 
-## Dane osobowe w `gallery_data.json`
+## Dane w `gallery_data.json`
 
-Oryginalny plik bazy zawierał prawdziwy adres e-mail i adresy IP osób korzystających z archiwum na żywo. **Nie trafiły one do tego repozytorium** — plik `gallery_data.json` zawiera wyłącznie jeden przykładowy, fikcyjny wpis pokazujący strukturę danych. Jeśli wdrażasz tę aplikację na własnym serwerze, plik ten zacznie się wypełniać prawdziwymi zgłoszeniami i nie powinien być publicznie commitowany z realnymi danymi.
+Oryginalny plik bazy zawiera informacje osób korzystających z archiwum na żywo. **Nie trafiły one do tego repozytorium** — plik `gallery_data.json` zawiera wyłącznie jeden przykładowy, fikcyjny wpis pokazujący strukturę danych. Jeśli wdrażasz tę aplikację na własnym serwerze, plik ten zacznie się wypełniać prawdziwymi zgłoszeniami i nie powinien być publicznie commitowany z realnymi danymi.
 
 ## Licencja
 
