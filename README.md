@@ -1,64 +1,64 @@
 # D2 Dreamcast Photo Gallery
 
-🌐 [English version](README.en.md)
+🌐 [Wersja polska](README.pl.md)
 
-Amatorskie narzędzie webowe do wyodrębniania i archiwizowania zdjęć zapisanych w plikach **VMS/VMI** z karty pamięci VMU gry **D2** na SEGA Dreamcast (Kenji Eno / WARP, 1999). Projekt PROMA Studio / SEGA-SKY.
+An amateur web tool for extracting and archiving photos saved in **VMS/VMI** files from the VMU memory card of **D2** for the SEGA Dreamcast (Kenji Eno / WARP, 1999). A PROMA Studio / SEGA-SKY project.
 
-🔗 Oryginalne wydanie: [segasky.itch.io/d2-save-file-photo-gallery](https://segasky.itch.io/d2-save-file-photo-gallery)
+🔗 Original release: [segasky.itch.io/d2-save-file-photo-gallery](https://segasky.itch.io/d2-save-file-photo-gallery)
 
-![Zrzut ekranu archiwum zdjęć](docs/screenshot.png)
+![Photo archive screenshot](docs/screenshot.png)
 
-## Co to robi
+## What it does
 
-D2 to kultowy survival-horror RPG, w którym gracz może robić zdjęcia aparatem w grze — zapisują się one jako obraz JPEG osadzony wewnątrz pliku zapisu **VMS**, a plik **VMI** (indeks VMU) niesie powiązane metadane. Ta aplikacja:
+D2 is a cult survival-horror RPG in which the player can take photos with an in-game camera. Those photos are saved as a JPEG image embedded inside a **VMS** save file, while the **VMI** file (the VMU index) carries the related metadata. This application:
 
-- przyjmuje wgrany plik `.vms` (i opcjonalnie towarzyszący `.vmi`),
-- wyszukuje w surowych bajtach VMS nagłówek i stopkę JPEG (`FFD8` … `FFD9`) i wycina osadzony obraz,
-- parsuje plik VMI (opis, datę utworzenia) jeśli jest dostępny lub automatycznie dopasowuje go po nazwie pliku,
-- zapisuje zdjęcie wraz z miniaturą (GD) i metadanymi w prostej bazie JSON (`gallery_data.json`),
-- wyświetla publiczne archiwum: filtrowanie po użytkowniku, polubienia (po IP), awatar z Gravatara, przełącznik PL/EN,
-- działa bez emulatora — cała ekstrakcja dzieje się po stronie serwera w PHP.
+- accepts an uploaded `.vms` file (and optionally a matching `.vmi` file),
+- scans the raw VMS bytes for the JPEG header and footer (`FFD8` … `FFD9`) and cuts out the embedded image,
+- parses the VMI file (description, creation date) when available, or automatically matches one by filename,
+- saves the photo along with a thumbnail (GD) and its metadata into a simple JSON "database" (`gallery_data.json`),
+- displays a public archive: filtering by user, likes (tracked by IP), a Gravatar avatar, a PL/EN language switch,
+- works without an emulator — the whole extraction happens server-side in PHP.
 
-## Stos technologiczny
+## Tech stack
 
-- **PHP** (klasa `DreamcastGallery` w `index.php`) — logika uploadu, parsowania VMS/VMI, miniaturek (rozszerzenie GD) i prostej "bazy danych" w pliku JSON
-- Vanilla **JS** (modal/lightbox do powiększania zdjęć, podgląd przed uploadem)
-- Statyczny **CSS** w jednym pliku (motyw retro/horror nawiązujący do klimatu gry)
-- Tłumaczenia PL/EN wbudowane w tablicę w PHP (`?lang=en` / `?lang=pl`)
+- **PHP** (the `DreamcastGallery` class in `index.php`) — upload handling, VMS/VMI parsing, thumbnails (GD extension), and a simple JSON-file "database"
+- Vanilla **JS** (lightbox/modal for enlarging photos, preview before upload)
+- A single static **CSS** stylesheet (a retro/horror theme matching the game's atmosphere)
+- PL/EN translations built into a PHP array (`?lang=en` / `?lang=pl`)
 
-## Struktura repozytorium
+## Repository layout
 
 ```
 .
-├── index.php           # cała aplikacja: logika + widok
-├── gallery_data.json   # "baza" archiwum — w repo znajdują się TYLKO dane przykładowe
-├── uploads/            # tu trafiają surowe wgrane pliki .vms/.vmi (puste w repo)
-├── gallery/            # tu trafiają wyodrębnione zdjęcia + miniatury (puste w repo)
+├── index.php           # the whole application: logic + view
+├── gallery_data.json   # the archive "database" — this repo ships with SAMPLE data only
+├── uploads/             # where raw uploaded .vms/.vmi files land (empty in the repo)
+├── gallery/             # where extracted photos + thumbnails land (empty in the repo)
 └── LICENSE
 ```
 
-> **Uwaga:** w oryginalnym archiwum `.zip` plik `index.html` był bajt-w-bajt identyczną kopią pliku PHP (prawdopodobnie przypadkowa kopia zapasowa) — w tym repo został pominięty, żeby uniknąć dwóch rozjeżdżających się kopii tego samego kodu.
+> **Note:** in the original `.zip` archive, `index.html` was a byte-for-byte identical copy of the PHP file (likely an accidental backup) — it was left out of this repo to avoid two copies of the same code drifting apart.
 
-## Uruchomienie lokalnie
+## Running locally
 
-Wymagania: PHP 7+ z rozszerzeniem **GD** (do generowania miniatur).
+Requirements: PHP 7+ with the **GD** extension (for generating thumbnails).
 
 ```bash
 php -S localhost:8000
 ```
 
-Następnie otwórz `http://localhost:8000/index.php`. Katalogi `uploads/` i `gallery/` muszą być zapisywalne przez serwer (aplikacja tworzy je sama, jeśli nie istnieją).
+Then open `http://localhost:8000/index.php`. The `uploads/` and `gallery/` directories must be writable by the server (the app creates them itself if they don't exist).
 
-## Znane ograniczenia / pomysły na rozwój
+## Known limitations / ideas for improvement
 
-- Baza danych to płaski plik JSON — przy większej liczbie wpisów warto rozważyć SQLite.
-- Upload nie jest w żaden sposób moderowany ani skanowany pod kątem złośliwej zawartości poza sprawdzeniem rozszerzenia pliku.
-- Polubienia liczone są po adresie IP — nie są trwałe między zmianami adresu użytkownika.
+- The database is a flat JSON file — with a larger number of entries, SQLite would be worth considering.
+- Uploads aren't moderated or scanned for malicious content beyond checking the file extension.
+- Likes are counted by IP address — they aren't persistent across a user's address changes.
 
-## Dane w `gallery_data.json`
+## Data in `gallery_data.json`
 
-Oryginalny plik bazy zawiera informacje osób korzystających z archiwum na żywo. **Nie trafiły one do tego repozytorium** — plik `gallery_data.json` zawiera wyłącznie jeden przykładowy, fikcyjny wpis pokazujący strukturę danych. Jeśli wdrażasz tę aplikację na własnym serwerze, plik ten zacznie się wypełniać prawdziwymi zgłoszeniami i nie powinien być publicznie commitowany z realnymi danymi.
+The original database file contains information from people who used the live archive. **None of that made it into this repository** — `gallery_data.json` ships with a single fictional sample entry showing the data structure. If you deploy this app on your own server, this file will start filling up with real submissions and shouldn't be publicly committed with real data.
 
-## Licencja
+## License
 
-MIT — zobacz [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
