@@ -1,5 +1,7 @@
 # D2 Dreamcast Photo Gallery
 
+🌐 [English version](README.en.md)
+
 Amatorskie narzędzie webowe do wyodrębniania i archiwizowania zdjęć zapisanych w plikach **VMS/VMI** z karty pamięci VMU gry **D2** na SEGA Dreamcast (Kenji Eno / WARP, 1999). Projekt PROMA Studio / SEGA-SKY.
 
 🔗 Oryginalne wydanie: [segasky.itch.io/d2-save-file-photo-gallery](https://segasky.itch.io/d2-save-file-photo-gallery)
